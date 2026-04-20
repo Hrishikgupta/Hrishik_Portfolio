@@ -1,0 +1,55 @@
+/* =============================================================
+   achievements.css — Awards & Leadership Section
+   ============================================================= */
+
+#achievements { background: var(--bg); }
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* ── Achievement Card ───────────────────────────────────────── */
+.achievement-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated color bar on hover */
+.achievement-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--yellow), var(--red));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.achievement-card:hover::before { transform: scaleX(1); }
+.achievement-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border2);
+}
+
+.achievement-icon { font-size: 28px; margin-bottom: 12px; }
+
+.achievement-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.achievement-sub {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}

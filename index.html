@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hrishik Gupta — Software Engineer & ML Practitioner at Amazon. IEEE Published Researcher. Full-Stack Developer." />
+  <title>Hrishik Gupta — Software Engineer & ML Practitioner</title>
+
+  <!-- EmailJS SDK — powers the contact form -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- CSS Modules (order matters) -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/skills.css" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/research.css" />
+  <link rel="stylesheet" href="css/achievements.css" />
+  <link rel="stylesheet" href="css/teaching.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/terminal.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ─── CURSOR ──────────────────────────────────────── -->
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- ─── MOBILE NAV OVERLAY ──────────────────────────── -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#research">Research</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#ai-chat">Ask AI</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ─── NAVBAR ───────────────────────────────────────── -->
+  <header id="navbar">
+    <div class="nav-logo"><span>~/</span>hrishik.dev</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MAIN CONTENT ─────────────────────────────────── -->
+  <main>
+
+    <!-- 01 · HERO -->
+    <section id="hero">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-glow-2"></div>
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <div class="dot"></div>
+          Available for SDE / ML / Data Engineering Roles
+        </div>
+        <h1 class="hero-title">
+          Hrishik<br>
+          <span class="line2">Gupta<span class="accent-word">.</span></span>
+        </h1>
+        <p class="hero-subtitle">
+          <span id="typed-text"></span><span class="typed-cursor">|</span>
+        </p>
+        <p class="hero-desc">
+          Software Engineer & ML Practitioner at <strong>Amazon</strong>. I turn complex
+          problems into <strong>measurable impact</strong> — from cutting planning time by
+          <strong>90%</strong> with ML models to publishing research in <strong>IEEE Xplore</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-secondary">Get In Touch</a>
+          <a href="https://github.com/Hrishikgupta" target="_blank" class="btn-secondary">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card reveal">
+          <div class="stat-num">90%</div>
+          <div class="stat-label">Planning Time Reduced</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-num">9.18</div>
+          <div class="stat-label">CGPA</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-num">21.8%</div>
+          <div class="stat-label">Energy Saved (IEEE)</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Locations Optimized</div>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        Scroll
+      </div>
+    </section>
+
+    <!-- 02 · ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <div class="section-label">01 — About Me</div>
+            <h2 class="section-title">Engineer who ships<br><span class="muted">impact, not just code.</span></h2>
+            <p>
+              I'm a Computer Science graduate from Sathyabama Institute (<strong>CGPA 9.18</strong>)
+              currently working at <strong>Amazon</strong> as a Catalog Lead on the Hybrid Fresh Team —
+              where I apply machine learning and full-stack engineering to real-world logistics and
+              supply chain problems.
+            </p>
+            <p>
+              My work isn't just technical — it's translational. I bridge the gap between raw data and
+              operational decisions: building geospatial dashboards, deploying clustering models that
+              replace 15+ hours of manual work, or architecting personal AI assistants from scratch.
+            </p>
+            <p>
+              Outside work, I'm building <strong>Project Jarvis</strong> (a full-featured AI PWA inspired
+              by Iron Man), authoring educational tech content, and obsessing over the intersection of
+              <strong>ML, system design, and product thinking</strong>.
+            </p>
+            <blockquote class="about-highlight">
+              "I don't just write code. I engineer solutions with a <strong>product mindset</strong>
+              — obsessing over outcomes, not outputs."
+            </blockquote>
+          </div>
+          <div class="about-visual reveal reveal-delay-2">
+            <div class="about-card-stack">
+              <div class="float-card float-card-1">
+                <div class="label">Current Role</div>
+                <div class="value">Amazon</div>
+              </div>
+              <div class="profile-card profile-card-main">
+                <div class="avatar">HG</div>
+                <div class="profile-name">Hrishik Gupta</div>
+                <div class="profile-role">SWE · ML · Full-Stack</div>
+                <div class="profile-tags">
+                  <span class="profile-tag">Java</span>
+                  <span class="profile-tag">Python</span>
+                  <span class="profile-tag">React</span>
+                  <span class="profile-tag">ML</span>
+                  <span class="profile-tag">IEEE</span>
+                </div>
+              </div>
+              <div class="float-card float-card-2">
+                <div class="label">Published Research</div>
+                <div class="value">IEEE ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="skills-header reveal">
+          <div>
+            <div class="section-label">02 — Technical Skills</div>
+            <h2 class="section-title">My Tech Arsenal</h2>
+          </div>
+          <p class="section-desc">Full-stack across the board — from algorithms to deployment.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-category reveal reveal-delay-1">
+            <div class="skill-cat-header"><span class="skill-cat-icon">⚡</span><span class="skill-cat-name">Languages</span></div>
+            <div class="skill-tags">
+              <span class="skill-tag hot">Java</span><span class="skill-tag hot">Python</span>
+              <span class="skill-tag hot">JavaScript</span><span class="skill-tag">C++</span>
+              <span class="skill-tag">Dart</span><span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+          <div class="skill-category reveal reveal-delay-2">
+            <div class="skill-cat-header"><span class="skill-cat-icon">🏗️</span><span class="skill-cat-name">Frameworks & Libraries</span></div>
+            <div class="skill-tags">
+              <span class="skill-tag hot">ReactJS</span><span class="skill-tag hot">Spring Boot</span>
+              <span class="skill-tag">Angular</span><span class="skill-tag">Flutter</span>
+              <span class="skill-tag">Node.js</span><span class="skill-tag">Vite</span>
+              <span class="skill-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="skill-category reveal reveal-delay-3">
+            <div class="skill-cat-header"><span class="skill-cat-icon">🤖</span><span class="skill-cat-name">Machine Learning</span></div>
+            <div class="skill-tags">
+              <span class="skill-tag hot">Scikit-learn</span><span class="skill-tag hot">K-Means</span>
+              <span class="skill-tag hot">Gaussian Models</span><span class="skill-tag">P-Median</span>
+              <span class="skill-tag">Feature Engineering</span><span class="skill-tag">Regression</span>
+            </div>
+          </div>
+          <div class="skill-category reveal reveal-delay-1">
+            <div class="skill-cat-header"><span class="skill-cat-icon">🗄️</span><span class="skill-cat-name">Databases & Cloud</span></div>
+            <div class="skill-tags">
+              <span class="skill-tag hot">MySQL</span><span class="skill-tag hot">Supabase</span>
+              <span class="skill-tag">Firebase</span><span class="skill-tag">Vercel</span>
+              <span class="skill-tag">GitHub Actions</span>
+            </div>
+          </div>
+          <div class="skill-category reveal reveal-delay-2">
+            <div class="skill-cat-header"><span class="skill-cat-icon">🗺️</span><span class="skill-cat-name">Geospatial & Analytics</span></div>
+            <div class="skill-tags">
+              <span class="skill-tag hot">QGIS</span><span class="skill-tag hot">Geospatial Modeling</span>
+              <span class="skill-tag">Mapping APIs</span><span class="skill-tag">Supply Chain Analytics</span>
+            </div>
+          </div>
+          <div class="skill-category reveal reveal-delay-3">
+            <div class="skill-cat-header"><span class="skill-cat-icon">🛠️</span><span class="skill-cat-name">Tools & Methodology</span></div>
+            <div class="skill-tags">
+              <span class="skill-tag hot">Git & GitHub</span><span class="skill-tag">Jira</span>
+              <span class="skill-tag">Postman</span><span class="skill-tag">Agile/Scrum</span>
+              <span class="skill-tag">DSA</span><span class="skill-tag">System Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:56px">
+          <div class="section-label">03 — Experience</div>
+          <h2 class="section-title">Where I've Built</h2>
+        </div>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">Catalog Lead — Hybrid Fresh Team</div>
+                <div class="timeline-company">Amazon</div>
+              </div>
+              <span class="timeline-date">Jul 2025 – Present</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Deployed ML clustering models (K-Means, P-Median, Gaussian) — slashed planning time by <strong>90% (15–20 hrs → 5–10 min)</strong> across 100+ locations.</li>
+              <li>Engineered geospatial analytics dashboard with aerial & ground-distance APIs for real-time store accessibility analysis.</li>
+              <li>Automated merchant attribute sync pipeline across <strong>4 platforms</strong> — reduced update time from 8+ hrs to 20 min (<strong>~96% reduction</strong>, 100% accuracy).</li>
+              <li>Maintained catalog compliance by diagnosing root-cause data quality issues for suppressed listings.</li>
+              <li>Used QGIS for spatial data visualization supporting supply chain and logistics decisions.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span class="timeline-tag">K-Means</span><span class="timeline-tag">Python</span>
+              <span class="timeline-tag">QGIS</span><span class="timeline-tag">Geospatial APIs</span>
+              <span class="timeline-tag">Data Pipelines</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">Programmer Analyst Trainee</div>
+                <div class="timeline-company">Cognizant</div>
+              </div>
+              <span class="timeline-date">May 2025 – Jun 2025</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Contributed to enterprise full-stack development using <strong>Java Spring Boot</strong> (RESTful APIs) and Angular (frontend).</li>
+              <li>Built modular, scalable UI components in HTML5, CSS3, TypeScript following Agile/Scrum.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Java</span><span class="timeline-tag">Spring Boot</span>
+              <span class="timeline-tag">Angular</span><span class="timeline-tag">TypeScript</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">Project Intern — UI/UX Engineering</div>
+                <div class="timeline-company">HCL Tech</div>
+              </div>
+              <span class="timeline-date">Jul 2023 – Nov 2023</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Redesigned navigation flows for AutoCab Smart Ride Booking System — drove <strong>30% improvement in user satisfaction</strong> and 15% gain in driver efficiency.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Flutter</span><span class="timeline-tag">UI/UX</span>
+              <span class="timeline-tag">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-role">App Development Intern</div>
+                <div class="timeline-company">Bharat Intern</div>
+              </div>
+              <span class="timeline-date">Nov 2023 – Dec 2023</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Built and deployed <strong>two cross-platform Flutter apps</strong>: weather forecast (OpenWeatherMap API) and a to-do app with full task lifecycle management.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Flutter</span><span class="timeline-tag">Dart</span>
+              <span class="timeline-tag">REST APIs</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="projects-header reveal">
+          <div>
+            <div class="section-label">04 — Projects</div>
+            <h2 class="section-title">Things I've Built</h2>
+          </div>
+          <a href="https://github.com/Hrishikgupta" target="_blank" class="btn-secondary btn-sm">View All on GitHub ↗</a>
+        </div>
+        <div class="projects-grid">
+
+          <!-- Jarvis — Featured -->
+          <article class="project-card featured reveal">
+            <span class="project-badge">🌟 Flagship</span>
+            <div class="project-card-header">
+              <div class="project-icon">🤖</div>
+              <div class="project-links">
+                <a href="https://github.com/Hrishikgupta" target="_blank" class="project-link" title="GitHub">⌥</a>
+                <a href="#" class="project-link" title="Live Demo">↗</a>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Project Jarvis — AI Voice Assistant PWA</h3>
+              <p class="project-desc">Full-featured Iron Man–inspired AI assistant PWA, installable on iOS/Android. Combines Gemini 2.5 Flash, persistent memory, real-time web search, calendar/email integration, vision, and bilingual voice synthesis — all at zero infra cost.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><span class="metric-value">6+</span><span class="metric-label">Integrations</span></div>
+                <div class="project-metric"><span class="metric-value">$0</span><span class="metric-label">Infra Cost</span></div>
+                <div class="project-metric"><span class="metric-value">PWA</span><span class="metric-label">iOS + Android</span></div>
+              </div>
+            </div>
+            <div class="project-tech">
+              <span class="tech-tag">React/Vite</span><span class="tech-tag">Gemini 2.5 Flash</span>
+              <span class="tech-tag">Supabase</span><span class="tech-tag">ElevenLabs TTS</span>
+              <span class="tech-tag">Tavily</span><span class="tech-tag">Google Calendar API</span>
+              <span class="tech-tag">Vercel</span>
+            </div>
+          </article>
+
+          <!-- Job Automation -->
+          <article class="project-card reveal reveal-delay-1">
+            <div class="project-card-header">
+              <div class="project-icon">⚙️</div>
+              <div class="project-links">
+                <a href="https://github.com/Hrishikgupta" target="_blank" class="project-link">⌥</a>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Job Automation Pipeline</h3>
+              <p class="project-desc">End-to-end Python pipeline that auto-fetches, scores, and emails curated job listings daily — with a React dashboard and GitHub Actions for cloud scheduling.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><span class="metric-value">3</span><span class="metric-label">Job APIs</span></div>
+                <div class="project-metric"><span class="metric-value">Daily</span><span class="metric-label">Auto-runs</span></div>
+              </div>
+            </div>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span><span class="tech-tag">SQLite</span>
+              <span class="tech-tag">React</span><span class="tech-tag">GitHub Actions</span>
+            </div>
+          </article>
+
+          <!-- Car Price Prediction -->
+          <article class="project-card reveal reveal-delay-2">
+            <div class="project-card-header">
+              <div class="project-icon">🚗</div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Car Price Prediction Model</h3>
+              <p class="project-desc">End-to-end ML regression pipeline for used car price prediction — EDA, feature engineering, and hyperparameter tuning for maximum accuracy.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><span class="metric-value">E2E</span><span class="metric-label">ML Pipeline</span></div>
+                <div class="project-metric"><span class="metric-value">Feb'23</span><span class="metric-label">Shipped</span></div>
+              </div>
+            </div>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span><span class="tech-tag">Scikit-learn</span>
+              <span class="tech-tag">Pandas</span><span class="tech-tag">EDA</span>
+            </div>
+          </article>
+
+          <!-- AutoCab -->
+          <article class="project-card reveal reveal-delay-3">
+            <div class="project-card-header">
+              <div class="project-icon">🚕</div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">AutoCab Ride Booking System (UI)</h3>
+              <p class="project-desc">Redesigned core navigation and profile modules for a smart cab booking app. UI improvements directly correlated with measurable efficiency and satisfaction gains.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><span class="metric-value">30%</span><span class="metric-label">Satisfaction ↑</span></div>
+                <div class="project-metric"><span class="metric-value">15%</span><span class="metric-label">Efficiency ↑</span></div>
+              </div>
+            </div>
+            <div class="project-tech">
+              <span class="tech-tag">Flutter</span><span class="tech-tag">Dart</span>
+              <span class="tech-tag">REST APIs</span><span class="tech-tag">UI/UX</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · TEACHING & COURSE ROADMAPS -->
+    <section id="teaching">
+      <div class="container">
+
+        <div class="teaching-header reveal">
+          <div>
+            <div class="section-label">05 — Teaching & Roadmaps</div>
+            <h2 class="section-title">I also teach.</h2>
+            <p class="section-desc">
+              Free, structured learning roadmaps I've built — from zero to interview-ready.
+              Each one is hands-on, phase-based, and battle-tested.
+            </p>
+          </div>
+        </div>
+
+        <div class="teaching-grid">
+
+          <!-- DSA Roadmap -->
+          <a class="course-card reveal"
+             href="https://hrishikgupta.github.io/dsa-roadmap/"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="
+               --card-accent: #4f9eff;
+               --card-banner-bg: linear-gradient(135deg, #0f1e35 0%, #0a1628 100%);
+               --card-pill-bg: rgba(79,158,255,0.1);
+               --card-pill-border: rgba(79,158,255,0.25);
+             ">
+            <div class="course-banner">
+              <span class="course-banner-icon">🧩</span>
+            </div>
+            <div class="course-body">
+              <span class="course-category">⚡ Algorithm Design</span>
+              <h3 class="course-title">DSA Problem-Solving Roadmap</h3>
+              <p class="course-desc">
+                Java-focused, pattern-based learning from Beginner → Advanced. 50 hand-picked problems across 5 difficulty phases with progress tracking.
+              </p>
+              <div class="course-stats">
+                <div class="course-stat"><span class="stat-icon">📚</span><strong>50</strong>&nbsp;Problems</div>
+                <div class="course-stat"><span class="stat-icon">🎯</span><strong>5</strong>&nbsp;Phases</div>
+                <div class="course-stat"><span class="stat-icon">☕</span>&nbsp;Java</div>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-cta">
+                Start Learning <span class="course-cta-arrow">→</span>
+              </div>
+              <span class="course-tag">🆓 Free</span>
+            </div>
+          </a>
+
+          <!-- System Design -->
+          <a class="course-card reveal reveal-delay-1"
+             href="https://hrishikgupta.github.io/System-Design_Roadmap/"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="
+               --card-accent: #00d4aa;
+               --card-banner-bg: linear-gradient(135deg, #0a2520 0%, #061a16 100%);
+               --card-pill-bg: rgba(0,212,170,0.1);
+               --card-pill-border: rgba(0,212,170,0.25);
+             ">
+            <div class="course-banner">
+              <span class="course-banner-icon">🏗️</span>
+            </div>
+            <div class="course-body">
+              <span class="course-category" style="color:var(--accent3)">🏗️ Architecture</span>
+              <h3 class="course-title">System Design Mastery</h3>
+              <p class="course-desc">
+                From zero to designing systems that serve billions — one concept at a time. 40 topics covering HLD, LLD, scalability, and real-world trade-offs.
+              </p>
+              <div class="course-stats">
+                <div class="course-stat"><span class="stat-icon">📐</span><strong>40</strong>&nbsp;Topics</div>
+                <div class="course-stat"><span class="stat-icon">📈</span>&nbsp;HLD + LLD</div>
+                <div class="course-stat"><span class="stat-icon">🌍</span>&nbsp;Scale</div>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-cta" style="color:var(--accent3)">
+                Start Learning <span class="course-cta-arrow">→</span>
+              </div>
+              <span class="course-tag">🆓 Free</span>
+            </div>
+          </a>
+
+          <!-- SQL Mastery -->
+          <a class="course-card reveal reveal-delay-2"
+             href="https://hrishikgupta.github.io/MySQL-Learning/"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="
+               --card-accent: #ffc947;
+               --card-banner-bg: linear-gradient(135deg, #2a1f00 0%, #1a1300 100%);
+               --card-pill-bg: rgba(255,201,71,0.1);
+               --card-pill-border: rgba(255,201,71,0.25);
+             ">
+            <div class="course-banner">
+              <span class="course-banner-icon">🛢️</span>
+            </div>
+            <div class="course-body">
+              <span class="course-category" style="color:#ffc947">🛢️ Databases</span>
+              <h3 class="course-title">SQL Mastery — Query Thinking</h3>
+              <p class="course-desc">
+                Beginner → Advanced SQL through real-world business problems. 50 problems across 5 phases: Foundations → Joins → Window Functions → Optimization → Case Studies.
+              </p>
+              <div class="course-stats">
+                <div class="course-stat"><span class="stat-icon">🗃️</span><strong>50</strong>&nbsp;Problems</div>
+                <div class="course-stat"><span class="stat-icon">🏢</span>&nbsp;Business SQL</div>
+                <div class="course-stat"><span class="stat-icon">🎯</span>&nbsp;Interview Ready</div>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-cta" style="color:#ffc947">
+                Start Learning <span class="course-cta-arrow">→</span>
+              </div>
+              <span class="course-tag">🆓 Free</span>
+            </div>
+          </a>
+
+          <!-- Apache Spark -->
+          <a class="course-card reveal reveal-delay-3"
+             href="https://hrishikgupta.github.io/Apache-Spark-Learning/"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="
+               --card-accent: #ff5f6d;
+               --card-banner-bg: linear-gradient(135deg, #2a0a0d 0%, #1a0508 100%);
+               --card-pill-bg: rgba(255,95,109,0.1);
+               --card-pill-border: rgba(255,95,109,0.25);
+             ">
+            <div class="course-banner">
+              <span class="course-banner-icon">⚡</span>
+            </div>
+            <div class="course-body">
+              <span class="course-category" style="color:#ff5f6d">⚡ Big Data</span>
+              <h3 class="course-title">Apache Spark Learning</h3>
+              <p class="course-desc">
+                Hands-on Apache Spark from the ground up — RDDs, DataFrames, Spark SQL, and distributed data processing for real-world large-scale analytics.
+              </p>
+              <div class="course-stats">
+                <div class="course-stat"><span class="stat-icon">🔥</span>&nbsp;PySpark</div>
+                <div class="course-stat"><span class="stat-icon">📊</span>&nbsp;DataFrames</div>
+                <div class="course-stat"><span class="stat-icon">🌐</span>&nbsp;Distributed</div>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-cta" style="color:#ff5f6d">
+                Start Learning <span class="course-cta-arrow">→</span>
+              </div>
+              <span class="course-tag">🆓 Free</span>
+            </div>
+          </a>
+
+        </div><!-- /teaching-grid -->
+
+        <!-- Callout bar -->
+        <div class="teaching-callout reveal">
+          <div class="teaching-callout-left">
+            <span class="teaching-callout-icon">💡</span>
+            <div class="teaching-callout-text">
+              <div class="title">All roadmaps are free, open-source, and live on GitHub Pages.</div>
+              <div class="sub">Built with real interview patterns, business context, and progress tracking — no paywalls.</div>
+            </div>
+          </div>
+          <a href="https://github.com/Hrishikgupta" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+            View All on GitHub ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 07 · RESEARCH -->
+    <section id="research">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:48px">
+          <div class="section-label">06 — Research & Publications</div>
+          <h2 class="section-title">IEEE Published Work</h2>
+        </div>
+        <div class="research-card reveal">
+          <div class="research-header">
+            <span class="research-badge">📄 IEEE Xplore · 2025</span>
+            <a href="https://doi.org/10.1109/ICCPCT65132.2025.11176460" target="_blank" class="doi-link">
+              DOI: 10.1109/ICCPCT65132.2025.11176460 ↗
+            </a>
+          </div>
+          <h3 class="research-title">Intelligent Dynamic Routing and Optimization with Carbon Awareness for Sustainable and Efficient Network Management</h3>
+          <p class="research-venue">8th International Conference on Circuit, Power & Computing Technologies (ICCPCT) · Kollam, India · 2025</p>
+          <div class="research-results">
+            <div class="research-result"><span class="num">21.8%</span><span class="desc">Energy Consumption Reduced</span></div>
+            <div class="research-result"><span class="num">1.57 kg</span><span class="desc">CO₂ Saved Per Trip</span></div>
+            <div class="research-result"><span class="num">2025</span><span class="desc">Published</span></div>
+          </div>
+          <p class="research-desc">Designed a carbon-aware dynamic routing algorithm for urban transportation systems integrating real-time weather, traffic, and energy metrics — achieving significant reductions in energy consumption and carbon emissions vs. baseline strategies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:48px">
+          <div class="section-label">07 — Achievements & Leadership</div>
+          <h2 class="section-title">Recognition & Impact</h2>
+        </div>
+        <div class="achievements-grid">
+          <div class="achievement-card reveal"><div class="achievement-icon">🏆</div><div class="achievement-title">Best Student Award</div><div class="achievement-sub">Institute of Engineers (India)<br>Hosur Chapter · Mar 2024</div></div>
+          <div class="achievement-card reveal reveal-delay-1"><div class="achievement-icon">🥇</div><div class="achievement-title">Hackathon 1st Place</div><div class="achievement-sub">Sathyabama Google Developer Student Club<br>Nov 2023</div></div>
+          <div class="achievement-card reveal reveal-delay-2"><div class="achievement-icon">🎯</div><div class="achievement-title">Make-A-Thon Finalist</div><div class="achievement-sub">Intra-College Innovation Competition<br>Feb 2024</div></div>
+          <div class="achievement-card reveal reveal-delay-3"><div class="achievement-icon">👥</div><div class="achievement-title">Secretary — IE(I) CSE Chapter</div><div class="achievement-sub">Organized workshops & events for 200+ students</div></div>
+          <div class="achievement-card reveal reveal-delay-1"><div class="achievement-icon">🎓</div><div class="achievement-title">GATE 2025 Qualified</div><div class="achievement-sub">Graduate Aptitude Test in Engineering<br>Computer Science & Engineering</div></div>
+          <div class="achievement-card reveal reveal-delay-2"><div class="achievement-icon">🌐</div><div class="achievement-title">Volunteer — IIT (BHU) Codefest'24</div><div class="achievement-sub">Smart India Hackathon · IE(I) Eventsy</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · AI CHATBOT (WOW FACTOR 1) -->
+    <section id="ai-chat">
+      <div class="container">
+        <div class="reveal section-center" style="margin-bottom:48px">
+          <div class="section-label centered">08 — Ask AI</div>
+          <h2 class="section-title">Chat with my AI Twin</h2>
+          <!-- <p class="section-desc centered">Powered by Claude · Ask me anything about Hrishik's background, projects, or skills.</p> -->
+        </div>
+
+        <!-- Visitor / Download Stats Bar -->
+        <div class="visitor-bar reveal">
+          <div class="visitor-stat">
+            <span class="visitor-icon">👀</span>
+            <div><div class="visitor-num" id="viewCount">—</div><div class="visitor-label">Portfolio Views</div></div>
+          </div>
+          <div class="visitor-stat">
+            <span class="visitor-icon">💬</span>
+            <div><div class="visitor-num" id="chatCount">—</div><div class="visitor-label">AI Chats Started</div></div>
+          </div>
+          <div class="visitor-stat">
+            <span class="visitor-icon">📥</span>
+            <div><div class="visitor-num" id="resumeCount">—</div><div class="visitor-label">Resume Downloads</div></div>
+          </div>
+          <a href="#" id="resumeDownloadBtn" class="btn-primary btn-sm">⬇ Download Resume</a>
+        </div>
+
+        <!-- Chat Widget -->
+        <div class="chat-container reveal">
+          <div class="chat-header">
+            <div class="chat-header-dot"></div>
+            <div>
+              <div class="chat-header-title">Hrishik's AI Twin</div>
+              <!-- <div class="chat-header-sub">powered by Claude · Ask me anything</div> -->
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg bot">
+              <div class="msg-avatar bot">HG</div>
+              <div class="msg-bubble">Hey! 👋 I'm Hrishik's AI Twin. Ask me about his experience at Amazon, Project Jarvis, IEEE research, or anything else!</div>
+            </div>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions">
+            <button class="chat-suggestion">What did you build at Amazon?</button>
+            <button class="chat-suggestion">Tell me about Project Jarvis</button>
+            <button class="chat-suggestion">What's your tech stack?</button>
+            <button class="chat-suggestion">What's your IEEE research about?</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask about experience, projects, skills..." />
+            <button class="chat-send" id="chatSend">➤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · TERMINAL (WOW FACTOR 2) -->
+    <section id="terminal-section">
+      <div class="container">
+        <div class="reveal section-center" style="margin-bottom:48px">
+          <div class="section-label centered">09 — Terminal</div>
+          <h2 class="section-title">Try the Terminal <span class="easter-egg-label">Easter Egg 🥚</span></h2>
+          <p class="section-desc centered">Type <code class="inline-code">help</code> to get started.</p>
+        </div>
+        <div class="terminal reveal">
+          <div class="terminal-bar">
+            <div class="t-dot red"></div>
+            <div class="t-dot yellow"></div>
+            <div class="t-dot green"></div>
+            <span class="terminal-title">hrishik@portfolio ~ zsh</span>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <span class="t-line"><span class="t-prompt">➜ hrishik</span> <span class="t-cmd">whoami</span></span>
+            <span class="t-line t-output">Hrishik Gupta — Software Engineer & ML Practitioner @ Amazon</span>
+            <span class="t-line">&nbsp;</span>
+            <div class="terminal-input-row" id="terminalInputRow">
+              <span class="t-prompt">➜ hrishik</span>&nbsp;
+              <input type="text" class="terminal-input" id="terminalInput" placeholder="Type a command..." autocomplete="off" spellcheck="false" />
+              <span class="t-cursor-blink">█</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-left reveal">
+            <div class="section-label">10 — Contact</div>
+            <h2 class="section-title">Let's Build<br>Something Great.</h2>
+            <p>Open to SDE, ML Engineering, and Data Engineering roles at top companies and ambitious startups. I bring both technical depth and product mindset to make a real difference from day one.</p>
+            <div class="contact-links">
+              <a href="mailto:thedevhrishikg@gmail.com" class="contact-link-item">
+                <div class="contact-link-icon">✉</div>
+                <div class="contact-link-text"><div class="label">Email</div><div class="value">thedevhrishikg@gmail.com</div></div>
+              </a>
+              <a href="https://www.linkedin.com/in/hrishik-gupta-26720810b/" target="_blank" class="contact-link-item">
+                <div class="contact-link-icon">in</div>
+                <div class="contact-link-text"><div class="label">LinkedIn</div><div class="value">linkedin.com/in/hrishikgupta</div></div>
+              </a>
+              <a href="https://github.com/Hrishikgupta" target="_blank" class="contact-link-item">
+                <div class="contact-link-icon">⌥</div>
+                <div class="contact-link-text"><div class="label">GitHub</div><div class="value">github.com/Hrishikgupta</div></div>
+              </a>
+              <a href="tel:+917766807730" class="contact-link-item">
+                <div class="contact-link-icon">📞</div>
+                <div class="contact-link-text"><div class="label">Phone</div><div class="value">+91 77668 07730</div></div>
+              </a>
+            </div>
+          </div>
+          <div class="contact-right reveal reveal-delay-2">
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-input" placeholder="Jane Doe" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" placeholder="jane@company.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Company / Role</label>
+                <input type="text" class="form-input" placeholder="Google — Engineering Manager" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea class="form-textarea" placeholder="Hi Hrishik, I came across your portfolio and would love to chat about an opportunity..." required></textarea>
+              </div>
+              <button type="submit" class="form-submit">Send Message →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ───────────────────────────────────────── -->
+  <footer>
+    <div class="footer-left">
+      Built by <span class="accent">Hrishik Gupta</span> · 2025 · Patna, Bihar
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/Hrishikgupta" target="_blank" class="footer-link">GitHub</a>
+      <a href="https://www.linkedin.com/in/hrishik-gupta-26720810b/" target="_blank" class="footer-link">LinkedIn</a>
+      <a href="mailto:thedevhrishikg@gmail.com" class="footer-link">Email</a>
+    </div>
+  </footer>
+
+  <!-- ─── JAVASCRIPT MODULES ───────────────────────────── -->
+  <script src="js/theme.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/typed.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/teaching.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/contact.js"></script>
+
+</body>
+</html>
