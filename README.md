@@ -4,7 +4,7 @@
 
 I built this portfolio to be more than a resume — it's an interactive product that reflects how I actually think and build things. No templates, no page builders. Just HTML, CSS, and vanilla JS.
 
-🔗 **[Live Site →](https://hrishikgupta.github.io/portfolio)**
+🔗 **[Live Site →](https://hrishikgupta.github.io/Hrishik_Portfolio/)**
 
 ---
 
