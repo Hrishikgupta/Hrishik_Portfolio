@@ -1,138 +1,107 @@
-# Hrishik Gupta — Personal Portfolio
+# Hey, I'm Hrishik 👋
 
-A modern, interactive personal portfolio website built with **vanilla HTML, CSS, and JavaScript** — no frameworks, no build step, just open and run.
+**Software Engineer & ML Practitioner @ Amazon** · IEEE Published Researcher · Full-Stack Dev
+
+I built this portfolio to be more than a resume — it's an interactive product that reflects how I actually think and build things. No templates, no page builders. Just HTML, CSS, and vanilla JS.
+
+🔗 **[Live Site →](https://hrishikgupta.github.io/portfolio)**
 
 ---
 
-## 📁 Folder Structure
+## What's inside
+
+A fully custom portfolio with some features I'm genuinely proud of:
+
+- **AI Twin** — a chatbot that answers recruiter questions about me, powered by Gemini via a Cloudflare Worker (so the API key is never exposed)
+- **Interactive Terminal** — type `help`, `amazon`, `jarvis`, `hire` and see what happens
+- **Teaching Section** — links to my free DSA, System Design, SQL, and Apache Spark roadmaps on GitHub Pages
+- **Dark/Light mode** — persists across sessions
+- **Custom cursor** with lerp-based trailing ring
+- **Scroll reveal animations** on every section
+- **Contact form** wired to EmailJS — messages land directly in my inbox
+- **Visitor counter** + resume download tracker
+- Fully responsive across all screen sizes (360px → 1440px+)
+
+---
+
+## My work (the actual stuff)
+
+**@ Amazon** — Catalog Lead, Hybrid Fresh Team
+- Built ML clustering models (K-Means, P-Median, Gaussian) that cut store location planning from 15+ hours to under 10 minutes — **90% reduction**
+- Automated merchant sync across 4 platforms — **96% less manual work**, 100% accuracy
+- Built a geospatial analytics dashboard with aerial/ground-distance APIs and QGIS
+
+**IEEE Published (2025)**
+- Carbon-aware dynamic routing algorithm for urban transport
+- **21.8% energy reduction**, 1.57 kg CO₂ saved per trip vs baseline
+- [DOI: 10.1109/ICCPCT65132.2025.11176460](https://doi.org/10.1109/ICCPCT65132.2025.11176460)
+
+**Project Jarvis**
+- Iron Man–inspired AI assistant PWA — React/Vite, Gemini 2.5 Flash, Supabase, ElevenLabs TTS, Tavily search, Google Calendar/Gmail integration
+- Installable on iOS + Android, $0 infra cost, deployed on Vercel
+
+---
+
+## Tech stack
+
+```
+Frontend   →  HTML5, CSS3 (modular), Vanilla JS (ES6+)
+AI         →  Google Gemini 2.5 Flash via Cloudflare Worker
+Email      →  EmailJS
+Fonts      →  Syne + JetBrains Mono + Instrument Serif
+Hosting    →  GitHub Pages
+```
+
+No frameworks. No build step. Open `index.html` and it runs.
+
+---
+
+## Project structure
 
 ```
 portfolio/
-│
-├── index.html                  ← Main entry point (HTML structure only)
-│
-├── css/                        ← CSS modules (one file per section)
-│   ├── variables.css           ← Design tokens (colors, fonts, spacing)
-│   ├── base.css                ← Global reset, utilities, shared animations
-│   ├── navbar.css              ← Navigation bar + mobile drawer
-│   ├── hero.css                ← Hero / landing section
-│   ├── about.css               ← About Me section
-│   ├── skills.css              ← Technical Skills section
-│   ├── experience.css          ← Work Experience timeline
-│   ├── projects.css            ← Project cards
-│   ├── research.css            ← IEEE Research section
-│   ├── achievements.css        ← Awards & Leadership section
-│   ├── chatbot.css             ← AI Chat widget styles
-│   ├── terminal.css            ← Terminal easter egg styles
-│   ├── contact.css             ← Contact form & links
-│   ├── footer.css              ← Footer
-│   └── responsive.css          ← All breakpoints / mobile overrides
-│
-├── js/                         ← JavaScript modules (one concern per file)
-│   ├── theme.js                ← Dark/light mode toggle (persists to localStorage)
-│   ├── cursor.js               ← Custom dual-ring cursor with lerp trailing
-│   ├── navbar.js               ← Scroll glass effect + mobile drawer logic
-│   ├── typed.js                ← Typewriter cycling animation in hero
-│   ├── scroll-reveal.js        ← IntersectionObserver scroll reveal animations
-│   ├── tracker.js              ← Visitor counter + resume download tracking
-│   ├── chatbot.js              ← Claude-powered AI chat widget
-│   ├── terminal.js             ← Interactive terminal easter egg
-│   └── contact.js              ← Contact form submit handler
-│
-└── assets/                     ← Static assets
-    └── Hrishik_Gupta_Resume.pdf  ← (Add your resume PDF here)
+├── index.html              ← all sections, clean semantic HTML
+├── css/                    ← one file per section
+│   ├── variables.css       ← design tokens (change theme here)
+│   ├── base.css            ← reset + shared utilities
+│   ├── responsive.css      ← all breakpoints in one place
+│   └── ...
+├── js/                     ← one responsibility per file
+│   ├── chatbot.js          ← AI twin (calls Cloudflare Worker)
+│   ├── terminal.js         ← easter egg terminal
+│   ├── typed.js            ← hero typewriter effect
+│   ├── tracker.js          ← visitor + download counter
+│   └── ...
+└── CLOUDFLARE_WORKER.js    ← deploy this to Cloudflare to proxy Gemini
 ```
 
 ---
 
-## 🚀 How to Run Locally
+## Run it locally
 
-**Option 1 — Direct (simplest):**
 ```bash
-# Just open the file in your browser
-open index.html         # macOS
-start index.html        # Windows
-xdg-open index.html     # Linux
-```
+# Option 1 — just open it
+open index.html
 
-**Option 2 — Live Server (recommended for development):**
-```bash
-# If you have VS Code, install the "Live Server" extension
-# Right-click index.html → "Open with Live Server"
-
-# Or use Python's built-in server:
-python3 -m http.server 3000
-# Then visit http://localhost:3000
-```
-
-> **Note:** The AI chatbot requires an internet connection to reach the Claude API.
-
----
-
-## 🌐 Deployment
-
-### Netlify (Easiest — 30 seconds)
-1. Go to [netlify.com/drop](https://netlify.com/drop)
-2. Drag & drop the entire `portfolio/` folder
-3. Your site is live instantly with a free URL
-
-### GitHub Pages (Free, permanent)
-```bash
-# 1. Create a GitHub repo (e.g. "portfolio")
-# 2. Push all files to the repo
-git init
-git add .
-git commit -m "🚀 Initial portfolio launch"
-git remote add origin https://github.com/Hrishikgupta/portfolio.git
-git push -u origin main
-
-# 3. Go to repo → Settings → Pages → Source: main branch → Save
-# 4. Your site will be live at: https://hrishikgupta.github.io/portfolio
-```
-
-### Vercel (Best for custom domain)
-```bash
-npm install -g vercel
-vercel --prod
+# Option 2 — VS Code Live Server (recommended)
+# Right-click index.html → Open with Live Server
 ```
 
 ---
 
-## ✏️ How to Customize
+## Free learning roadmaps I built
 
-| What to change | Where to edit |
+| Roadmap | What it covers |
 |---|---|
-| Colors, fonts, spacing | `css/variables.css` |
-| Personal info, links | `index.html` (each section is clearly labelled) |
-| Typed phrases in hero | `js/typed.js` → `phrases` array |
-| Terminal commands | `js/terminal.js` → `COMMANDS` object |
-| AI Twin's knowledge | `js/chatbot.js` → `SYSTEM_PROMPT` string |
-| Contact form backend | `js/contact.js` (Formspree / EmailJS instructions inside) |
-| Resume PDF | Replace `assets/Hrishik_Gupta_Resume.pdf` + update `tracker.js` href |
+| [DSA in Java](https://hrishikgupta.github.io/dsa-roadmap/) | 50 problems, 5 phases, pattern-based |
+| [System Design](https://hrishikgupta.github.io/System-Design_Roadmap/) | 40 topics, HLD + LLD |
+| [SQL Mastery](https://hrishikgupta.github.io/MySQL-Learning/) | 50 real-world problems, interview-ready |
+| [Apache Spark](https://hrishikgupta.github.io/Apache-Spark-Learning/) | PySpark, DataFrames, distributed processing |
+
+All free. No paywalls. Built for people who actually want to learn.
 
 ---
 
-## ✨ Features
+## Connect
 
-| Feature | File |
-|---|---|
-| Dark / Light mode toggle | `theme.js` |
-| Custom cursor with trailing ring | `cursor.js` |
-| Typing animation (hero) | `typed.js` |
-| Scroll-triggered reveal animations | `scroll-reveal.js` |
-| Sticky glassmorphic navbar | `navbar.js` + `navbar.css` |
-| AI Chatbot (Claude-powered) | `chatbot.js` |
-| Interactive terminal easter egg | `terminal.js` |
-| Visitor & resume download counter | `tracker.js` |
-| Mobile responsive drawer | `navbar.js` + `responsive.css` |
-| Contact form with success state | `contact.js` |
-
----
-
-## 🔧 Tech Stack
-
-- **HTML5** — semantic structure
-- **CSS3** — custom properties, grid, flexbox, animations
-- **Vanilla JavaScript** — ES6+ modules (no build step)
-- **Claude API** — powers the AI chatbot twin
-- **Google Fonts** — Syne + JetBrains Mono + Instrument Serif
+**thedevhrishikg@gmail.com** · [LinkedIn](https://linkedin.com/in/hrishikgupta) · [GitHub](https://github.com/Hrishikgupta) · Patna, Bihar, India
