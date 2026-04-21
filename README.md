@@ -104,4 +104,4 @@ All free. No paywalls. Built for people who actually want to learn.
 
 ## Connect
 
-**thedevhrishikg@gmail.com** · [LinkedIn](https://linkedin.com/in/hrishikgupta) · [GitHub](https://github.com/Hrishikgupta) · Patna, Bihar, India
+**thedevhrishikg@gmail.com** · [LinkedIn](https://www.linkedin.com/in/hrishik-gupta-26720810b/) · [GitHub](https://github.com/Hrishikgupta) · Patna, Bihar, India
