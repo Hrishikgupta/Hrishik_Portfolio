@@ -1,0 +1,294 @@
+:root {
+  color-scheme: light;
+  --sign: #0a5257;
+  --sign-2: #0e5e64;
+  --ink: #0b2f3a;
+  --white: #f8fbf7;
+  --coral: #ff6a47;
+  --sun: #ffcf4d;
+  --bar: 4.5rem;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: var(--bar); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.55 Overpass, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #3b2a55 0%, #ff8d63 28%, #ffe9b8 62%, #a9e0ec 100%);
+  background-color: #ffe9b8;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.panel.white :focus-visible, .panel.green :focus-visible { outline-color: var(--sun); }
+.panel.white :focus-visible { outline-color: var(--coral); }
+
+/* Road-sign panels */
+.panel {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: 0 1.4rem 2.5rem rgba(6, 30, 40, 0.3);
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 3px solid currentColor;
+  border-radius: 0.95rem;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.panel.green { background: var(--sign); color: var(--white); }
+.panel.white { background: var(--white); color: var(--ink); }
+.panel h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1; font-weight: 900; letter-spacing: -0.03em; }
+.panel h3 { font-size: 1.4rem; line-height: 1.15; font-weight: 800; }
+.panel p, .panel li { max-width: 62ch; }
+.panel .question { margin-top: 0.7rem; font-size: 1.3rem; line-height: 1.3; font-weight: 800; }
+.green .question { color: var(--sun); }
+.white .question { color: #b8381b; }
+.panel .place-text > p, .panel .place-text > ul { margin-top: 1rem; }
+.badge { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 800; border-radius: 0.6rem; padding: 0.2rem 0.8rem; font-size: 0.95rem; }
+.green .badge { background: var(--sun); }
+.white .badge { background: var(--ink); color: var(--white); }
+.result { margin-top: 1.4rem !important; font-size: 1.2rem; line-height: 1.35; }
+.result strong { font-weight: 900; }
+.mail { font-weight: 800; overflow-wrap: anywhere; }
+
+/* Buttons and links */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.9rem; padding: 0.15rem 1.2rem 0; border-radius: 0.65rem;
+  font-weight: 800; text-decoration: none; background: var(--ink); color: var(--white); text-align: center; white-space: nowrap;
+}
+button.button { font: inherit; font-weight: 800; border: 0; cursor: pointer; line-height: 1.2; }
+.button:hover { filter: brightness(1.15); }
+.green .button { background: var(--white); color: var(--ink); }
+.button.coral, .green .button.coral { background: var(--coral); color: #2b0d05; }
+.button.light, .green .button.light { background: var(--white); color: var(--ink); }
+.button.big { min-height: 3.4rem; font-size: 1.15rem; padding-inline: 1.6rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Top bar */
+.topbar {
+  position: fixed; z-index: 10; top: 0.6rem; left: 0.6rem; right: 0.6rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  background: var(--sign); color: var(--white);
+  border-radius: 1rem; padding: 0.4rem 0.6rem 0.4rem 1.1rem;
+  box-shadow: 0 0 0 3px var(--white) inset, 0 0.6rem 1.4rem rgba(6, 30, 40, 0.35);
+  max-width: 76rem; margin-inline: auto;
+}
+.topbar .who { font-weight: 900; font-size: 1.25rem; text-decoration: none; padding: 0.7rem 0.2rem 0.5rem; white-space: nowrap; }
+.topbar nav { display: flex; align-items: center; gap: 0.2rem; }
+.topbar nav a:not(.button) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.1rem 0.8rem 0; font-weight: 800; text-decoration: none; border-radius: 0.6rem; }
+.topbar nav a:not(.button):hover { background: var(--sign-2); }
+.topbar .button { min-height: 2.75rem; margin-left: 0.3rem; }
+/* nothing in the bar ever shrinks below its words */
+.topbar .who, .topbar nav, .topbar nav a { flex-shrink: 0; white-space: nowrap; }
+/* narrow windows: Experience and Puzzle go first (the page has them), then Projects below 520 px; the name, Resume and Let's talk stay */
+@media (max-width: 799px) { .topbar nav a.wide-only { display: none; } }
+@media (max-width: 519px) { .topbar nav a[href="#clayworks"] { display: none; } }
+/* compact sizes, in steps, so the bar always ends inside itself */
+@media (max-width: 429px) {
+  .topbar { padding: 0.35rem 0.5rem 0.35rem 0.9rem; gap: 0.4rem; }
+  .topbar .who { font-size: 1.05rem; padding-inline: 0.1rem; }
+  .topbar nav { gap: 0.1rem; }
+  .topbar nav a:not(.button) { padding-inline: 0.55rem; font-size: 1rem; }
+  .topbar .button { margin-left: 0.1rem; padding-inline: 0.85rem; font-size: 1rem; }
+}
+@media (max-width: 369px) {
+  .topbar { padding: 0.3rem 0.4rem 0.3rem 0.75rem; gap: 0.35rem; }
+  .topbar .who { font-size: 0.95rem; }
+  .topbar nav a:not(.button) { padding-inline: 0.45rem; font-size: 0.95rem; }
+  .topbar .button { padding-inline: 0.7rem; font-size: 0.95rem; }
+}
+
+/* First screen */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end; padding: 6rem clamp(1rem, 5vw, 4rem) clamp(1.5rem, 6vh, 4rem);
+  overflow: hidden; background: #3b2a55;
+}
+.hero picture, .hero img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero img { object-fit: cover; object-position: center 40%; display: block; }
+.hero-sign { position: relative; width: min(40rem, 100%); }
+.hero-sign h1 { font-size: clamp(2.7rem, 7.2vw, 5.4rem); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em; }
+.hero-sign .line { margin-top: 1rem; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.4; }
+.proof { display: grid; gap: 0.7rem; margin-top: 1.3rem !important; }
+.proof li { display: flex; flex-direction: column; border-left: 4px solid var(--sun); padding-left: 0.85rem; }
+.proof strong { font-size: 1.25rem; font-weight: 900; line-height: 1.15; }
+.proof span { font-size: 1rem; line-height: 1.3; }
+.hero-sign .row { margin-top: 1.4rem; }
+
+/* Page body */
+main { max-width: 76rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 4vw, 2rem) 2rem; display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+.place { display: grid; gap: 1.4rem; align-items: start; }
+.pic, .strip { display: block; width: 100%; height: auto; border-radius: 0.9rem; max-height: 12.5rem; object-fit: cover; }
+.strip { margin-bottom: 1.6rem; max-height: 11rem; }
+.pair { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+
+/* Experience */
+.experience .jobs { display: grid; gap: 1.5rem; margin-top: 1.8rem; }
+.jobs-main { display: grid; gap: 1.2rem; align-content: start; }
+.job { background: var(--sign-2); border-radius: 0.9rem; padding: 1.2rem 1.3rem; }
+.job.big { padding: 1.6rem 1.6rem 1.7rem; }
+.job.big h3 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 900; letter-spacing: -0.02em; }
+.job .where { color: var(--sun); font-weight: 800; margin-top: 0.3rem; }
+.job ul { margin-top: 0.8rem; display: grid; gap: 0.5rem; padding-left: 1.2rem; list-style: disc; }
+.jobs-earlier { display: grid; gap: 1rem; align-content: start; }
+.jobs-earlier .job { background: transparent; border: 2px solid rgba(248, 251, 247, 0.45); }
+.jobs-earlier h3 { font-size: 1.2rem; }
+
+/* Other layouts */
+.more { display: grid; gap: 1.2rem; margin-top: 1.4rem; }
+.more li { border-top: 4px solid var(--coral); padding-top: 0.8rem; }
+.more h3 { font-size: 1.25rem; }
+.more p { margin-top: 0.3rem; }
+.more .tools { font-size: 0.95rem; opacity: 0.8; font-weight: 600; }
+.more h3 { font-size: 1.15rem; }
+.roadmaps .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.roadmaps .links .button { width: 100%; white-space: normal; min-height: 3.6rem; }
+.milestones { display: grid; gap: 0.5rem; padding-left: 1.2rem; list-style: disc; }
+
+/* Rise on first view; only added by script, never without it */
+.rise { opacity: 0; transform: translateY(1.5rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .panel { transition: opacity 0.6s ease, transform 0.6s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; } }
+
+@media (max-width: 699px) {
+  .topbar nav a.wide-only { display: none; }
+  .hero { padding-top: 5.5rem; padding-inline: 0.75rem; }
+  .hero img { object-position: center top; }
+  .hero-sign { padding: 1.75rem; }
+  .panel { padding: 1.75rem; }
+  .job.big, .job { padding-inline: 1.2rem; }
+  .where .sep { display: none; }
+  .where .dates { display: block; }
+  .hero-sign .row .button { flex: 1 1 7rem; }
+}
+@media (min-width: 700px) {
+  .proof { grid-template-columns: repeat(3, auto); gap: 1.2rem; }
+}
+@media (min-width: 600px) {
+  .more { grid-template-columns: repeat(2, 1fr); gap: 1.4rem 2rem; }
+}
+@media (min-width: 800px) {
+  .pic-side .place { grid-template-columns: 45% minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+  .pic-side .pic { max-height: none; aspect-ratio: 4 / 3; }
+  .pic-side.flip .place { grid-template-columns: minmax(0, 1fr) 45%; }
+  .pic-side.flip .pic { order: 2; }
+  .strip { max-height: 14rem; }
+  .pic-top .pic { max-height: 16rem; }
+  .pair { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .experience .jobs { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem; }
+}
+@media (min-width: 1000px) {
+  .more { grid-template-columns: repeat(3, 1fr); }
+  .proof { grid-template-columns: repeat(3, 1fr); }
+  .hero-sign { width: min(44rem, 100%); }
+}
+
+/* Coffee puzzle */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.below { margin-top: 1.8rem; }
+.panel > .result { margin-top: 1.4rem; }
+.game { display: grid; gap: 1.5rem; align-items: center; }
+/* Width 520px matches TALL_BELOW in Puzzle.tsx. The shape is reserved here so nothing jumps when scripts start. */
+.game-map { container-type: inline-size; }
+.game-map { --ratio: 1.2419; }
+.game-map svg { display: block; width: min(100%, calc((100svh - 6rem) * var(--ratio))); height: auto; margin-inline: auto; aspect-ratio: 616 / 496; border-radius: 0.9rem; box-shadow: 0 0 0 3px var(--white); background: #5a667b; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.game-map svg:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+.score { display: flex; gap: 1.6rem; line-height: 1.25; }
+.score > div { flex: 1; }
+.score strong { display: block; font-size: clamp(2.8rem, 6vw, 3.6rem); line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--white); }
+.score .best strong { color: var(--sun); }
+.score span { display: block; margin-top: 0.3rem; }
+.game-msg { margin-top: 1.1rem; min-height: 3.2em; font-weight: 800; font-size: 1.15rem; line-height: 1.35; }
+.game .row { margin-top: 0.4rem; }
+.game .button:disabled { opacity: 0.7; cursor: progress; }
+.game .button.coral { color: #2b0d05; }
+.game-note { margin-top: 0.8rem; font-size: 1.0625rem; color: #dcebe8; }
+@container (max-width: 519.98px) { .game-map { --ratio: 0.8052; } .game-map svg { aspect-ratio: 496 / 616; } }
+@media (max-width: 699px) { .game-map { margin-inline: -0.75rem; } }
+@media (min-width: 900px) {
+  .game { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem; }
+}
+
+.job-result { margin-top: 0.9rem; background: var(--sun); color: var(--ink); border-radius: 0.7rem; padding: 0.7rem 1rem 0.6rem; font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.2; font-weight: 900; }
+.job-result strong { font-weight: 900; }
+
+/* Contact form: sits on a white panel */
+.contact-form { display: grid; gap: 1.1rem; }
+.field { display: grid; gap: 0.35rem; align-content: start; }
+.field label { font-weight: 800; }
+.field input, .field textarea { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0.65rem; padding: 0.65rem 0.8rem; min-height: 2.9rem; width: 100%; }
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #b3261e; border-width: 3px; }
+.field-error, .form-fail { color: #8f1d17; font-weight: 800; }
+.form-fail { background: #fde7e4; border-radius: 0.65rem; padding: 0.7rem 1rem; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; }
+.form-status .ok { font-weight: 800; color: #0a5257; }
+.form-actions .form-fail { flex-basis: 100%; }
+.contact-form button:disabled { opacity: 0.7; cursor: progress; }
+@media (min-width: 700px) {
+  .contact-form { grid-template-columns: 1fr 1fr; gap: 1.2rem 1.5rem; }
+  .contact-form .wide { grid-column: 1 / -1; }
+}
+
+/* Short screens, such as a phone held sideways: a compact sign so the buttons stay in view */
+@media (max-height: 520px) and (orientation: landscape) {
+  .topbar { top: 0.35rem; padding-block: 0.15rem; }
+  .topbar .who { padding-block: 0.45rem 0.3rem; }
+  .topbar nav a:not(.button), .topbar .button { min-height: 2.75rem; }
+  .hero { padding: 4.3rem clamp(1rem, 4vw, 3rem) 0.6rem; }
+  .hero-sign { width: min(46rem, 100%); padding: 1.15rem 1.6rem 1.1rem; }
+  .hero-sign h1 { font-size: clamp(1.9rem, 9vh, 2.6rem); }
+  .hero-sign .line { margin-top: 0.3rem; font-size: 1.0625rem; line-height: 1.25; }
+  .proof { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.6rem !important; }
+  .proof strong { font-size: 1rem; }
+  .proof span { font-size: 0.9rem; line-height: 1.2; }
+  .hero-sign .row { margin-top: 0.7rem; gap: 0.6rem; }
+  .hero-sign .button.big { min-height: 2.75rem; font-size: 1.05rem; flex: 0 0 auto; }
+}
+
+/* Forced colours: keep borders so buttons and fields can still be seen */
+@media (forced-colors: active) {
+  .button, button.button { border: 2px solid ButtonText; }
+  .field input, .field textarea { border: 2px solid FieldText; }
+  .job-result { border: 2px solid CanvasText; }
+  .game-map svg { outline: 3px solid CanvasText; }
+}
+
+/* Printing: plain dark text on white, no controls */
+@media print {
+  .topbar, .game, .contact-form, .hero img, .hero picture, .pic, .strip, .hero-sign .row { display: none !important; }
+  body { background: #fff !important; color: #000; font-size: 11pt; }
+  .hero { min-height: 0; display: block; padding: 0; background: #fff; overflow: visible; }
+  .hero-sign, .panel, .panel.green, .panel.white { background: #fff !important; color: #000 !important; box-shadow: none !important; border-radius: 0; padding: 0.5rem 0; }
+  .panel::after { display: none; }
+  main { padding: 0; gap: 1rem; max-width: none; display: block; }
+  .panel { margin-bottom: 1.2rem; }
+  .pair { display: block; }
+  .rise { opacity: 1 !important; transform: none !important; }
+  .question, .green .question, .white .question, .job .where, .badge, .green .badge, .white .badge { color: #000 !important; background: none !important; padding: 0; }
+  .job, .jobs-earlier .job { background: none !important; border: 1px solid #000; color: #000; }
+  .job-result { background: none !important; border: 2px solid #000; color: #000; }
+  .button, .green .button { background: none !important; color: #000 !important; border: 1px solid #000; min-height: 0; padding: 0.1rem 0.5rem; }
+  .links a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 9pt; overflow-wrap: anywhere; }
+  .panel p, .panel li { max-width: none; }
+  .job, .more li, .place, .proof li, .milestones li, .pic-top { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
+/* the town offer sits above the sign, so nothing else on the first screen moves */
+.hero-sign .hint { position: absolute; left: 0; bottom: calc(100% + 0.6rem); margin: 0; padding: 0.5rem 0.9rem; border-radius: 0.8rem; background: var(--sign); color: var(--white); font-size: 1.0625rem; font-weight: 600; max-width: 100%; }
+.hero-sign button.hint { background: var(--white); color: var(--ink); }
+.town-note { position: fixed; top: var(--bar); left: 0; right: 0; z-index: 60; margin: 0; padding: 0.6rem 1rem; background: var(--sun); color: var(--ink); font-weight: 600; text-align: center; font-size: 1.0625rem; display: flex; gap: 0.8rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+.town-note .button { background: var(--sign); color: var(--white); min-height: 2.75rem; }
+@media (max-height: 460px) { .hero-sign p.hint { display: none; } .hero-sign button.hint { padding: 0.3rem 0.7rem; min-height: 2.75rem; } }

@@ -1,0 +1,141 @@
+.town { position: fixed; inset: 0; z-index: 50; background: #3b2a55; color: var(--white); font-family: inherit; }
+.town-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.town-top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; background: var(--sign); box-shadow: 0 2px 0 rgba(255, 255, 255, 0.35) inset; }
+.town-name, .town-count { white-space: nowrap; }
+.town-name { font-weight: 900; font-size: 1.1rem; margin-right: auto; }
+.town-count { font-weight: 600; }
+.town-top .button { min-height: 2.75rem; }
+.town-tip { position: absolute; top: 4.4rem; left: 50%; transform: translateX(-50%); max-width: min(92vw, 34rem); margin: 0; padding: 0.55rem 1rem; border-radius: 0.8rem; background: var(--sign); font-size: 1.0625rem; text-align: center; pointer-events: none; }
+.town-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: nowrap; gap: 0.5rem; padding: 0.7rem; padding-bottom: max(0.7rem, env(safe-area-inset-bottom)); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  --fade-left: 0px; --fade-right: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%); }
+.town-bottom::-webkit-scrollbar { display: none; }
+/* centred when everything fits, scrolling from the left edge when it does not */
+.town-bottom > :first-child { margin-left: auto; }
+.town-bottom > :last-child { margin-right: auto; }
+.town-bottom .button { flex: 0 0 auto; white-space: nowrap; background: var(--sign); color: var(--white); border: 2px solid var(--white); min-height: 2.9rem; padding-inline: 0.8rem; font-size: 0.98rem; }
+.town-bottom .dot { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--sun); margin-right: 0.5rem; }
+.town-card { position: absolute; left: 1rem; bottom: 5rem; width: min(26rem, calc(100vw - 2rem)); max-height: calc(100vh - 10.5rem); overflow: auto; overflow: auto; padding: 1.1rem 1.25rem; border-radius: 1.25rem; background: var(--sign); box-shadow: 0 0 0 3px var(--white) inset; font-size: 1.0625rem; line-height: 1.45; }
+.town-card h2 { margin: 0 0 0.3rem; font-size: 1.6rem; font-weight: 900; }
+.town-card p, .town-card ul { margin: 0.5rem 0; }
+.town-card ul { padding-left: 1.4rem; list-style: disc; }
+.town-card .card-close { float: right; min-height: 2.75rem; margin: 0 0 0.3rem 0.5rem; }
+.town-card .q { color: var(--sun); font-weight: 800; }
+.town-card .badge { font-weight: 600; }
+.town-card .result { font-size: 1.15rem; }
+@media (max-width: 699px) { .town-card { left: 0.5rem; right: 0.5rem; width: auto; max-height: 46vh; bottom: 5.6rem; padding: 0.9rem 1rem; } }
+.town-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; padding: 1.5rem; background: #3b2a55; }
+.town-loading { background-size: cover; background-position: center; }
+.town-loading > * { background: var(--sign); padding: 0.5rem 1rem; border-radius: 0.8rem; margin: 0; }
+.town-loading progress { width: min(20rem, 80vw); padding: 0.5rem; }
+.town-loading .steps { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.town-loading .steps .done { color: var(--sun); font-weight: 800; }
+.town-puzzle { width: min(60rem, 96vw); max-height: 92vh; overflow: auto; border: 3px solid var(--white); border-radius: 1.25rem; background: var(--sign); color: var(--white); padding: 1rem; }
+.town-puzzle::backdrop { background: rgba(0, 0, 0, 0.6); }
+@media (prefers-reduced-motion: reduce) { .town * { transition: none !important; animation: none !important; } }
+@media (max-width: 699px) {
+  .town-bottom { gap: 0.35rem; padding-inline: 0.4rem; }
+  .town-bottom .button { padding-inline: 0.7rem; font-size: 0.95rem; }
+  .town-bottom .dot { margin-right: 0.3rem; width: 0.65rem; height: 0.65rem; flex: none; }
+  .town-card { bottom: 4.4rem; }
+  .town-name { font-size: 1rem; }
+}
+@media (max-width: 699px) {
+  .town-tip { left: 0.5rem; right: 0.5rem; transform: none; max-width: none; top: 3.9rem; }
+  .town-card { max-height: 46vh; }
+}
+
+.town-slow { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(24rem, 92vw); display: grid; gap: 0.7rem; padding: 1.1rem; border-radius: 1.25rem; background: var(--sign); box-shadow: 0 0 0 3px var(--white) inset; font-size: 1.0625rem; text-align: center; }
+.town-slow p { margin: 0; }
+.town-fps { position: absolute; left: 0.5rem; top: 4.4rem; margin: 0; padding: 0.3rem 0.6rem; border-radius: 0.5rem; background: rgba(0, 0, 0, 0.7); color: #fff; font: 0.8rem/1.3 monospace; pointer-events: none; z-index: 5; }
+.town-tip { transition: opacity 0.6s; }
+.town-tip.gone { opacity: 0; }
+@media (max-width: 400px) {
+  .town-count .long { display: none; }
+  .town-top { gap: 0.5rem; }
+}
+/* short, wide screens (a phone on its side): the card takes the left half from the bar to the bottom edge, the buttons the right half */
+@media (max-height: 460px) {
+  .town-top { padding-block: 0.35rem; }
+  .town-card { left: 0.5rem; top: 3.7rem; bottom: 0.5rem; width: min(48vw, 26rem); max-height: none; }
+  /* all place buttons in one row (the smaller phone style); in the right half while a card is open */
+  .town-bottom { left: 0; gap: 0.35rem; padding: 0.5rem; }
+  .town.has-card .town-bottom { left: 50%; }
+  .town.has-card .town-bottom .button { font-size: 0.8rem; padding-inline: 0.3rem; }
+  .town-bottom .button { padding-inline: 0.6rem; font-size: 0.9rem; min-height: 2.75rem; }
+  .town-bottom .dot { margin-right: 0.3rem; width: 0.65rem; height: 0.65rem; flex: none; }
+  .town-tip { top: 3.7rem; }
+  /* with a card or the chat on the left half, the message stays on the right half */
+  .town.has-card .town-tip { left: 50%; right: 0.5rem; transform: none; max-width: none; }
+}
+
+/* a wide screen: all nine in one row */
+@media (min-width: 1100px) { .town-bottom { gap: 0.4rem; } .town-bottom .button { padding-inline: 0.6rem; font-size: 0.92rem; } }
+/* all nine, with their dots, and Ask Chip: from 1200 px they all fit */
+@media (min-width: 1200px) { .town-bottom { gap: 0.3rem; padding-inline: 0.5rem; } .town-bottom .button { padding-inline: 0.4rem; font-size: 0.84rem; } .town-bottom .dot { width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; } .dock .chip-button { gap: 0.3rem; } }
+
+.town-card { --fade-bottom: 0px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade-bottom)), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade-bottom)), transparent 100%); }
+.town-card .card-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.town-card .card-links .button, .town-card .button.coral { min-height: 2.75rem; }
+.town-message { width: min(36rem, 96vw); max-height: 92vh; overflow: hidden; border: 3px solid var(--white); border-radius: 1.25rem; background: var(--sign); color: var(--white); padding: 1rem; }
+.town-message::backdrop { background: rgba(0, 0, 0, 0.6); }
+.town-end { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(24rem, 92vw); display: grid; gap: 0.7rem; padding: 1.1rem; border-radius: 1.25rem; background: var(--sign); box-shadow: 0 0 0 3px var(--white) inset; font-size: 1.0625rem; text-align: center; z-index: 6; }
+.town-end h2 { margin: 0; font-size: 1.6rem; font-weight: 900; }
+.town-end p { margin: 0; }
+.town-message-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.town-message-head h2 { margin: 0; font-size: 1.4rem; font-weight: 900; }
+.town-end h2:focus { outline: none; }
+
+/* the row: Ask Chip stays at the left while the places scroll */
+.town-bottom.dock { display: flex; align-items: center; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.town-bottom.dock > :first-child, .town-bottom.dock > :last-child { margin-left: 0; margin-right: 0; }
+.dock .place-bar { display: flex; flex: 1 1 auto; min-width: 0; gap: inherit; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; --fade-left: 0px; --fade-right: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%); }
+.dock .place-bar::-webkit-scrollbar { display: none; }
+.dock .place-bar > :first-child { margin-left: auto; }
+.dock .place-bar > :last-child { margin-right: auto; }
+.dock .chip-button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.4rem; background: var(--coral, #ff6a47); color: #2b0d05; border-color: var(--white); }
+.chip-face { width: 1.6rem; height: 1.6rem; flex: none; }
+@media (max-width: 699px) { .dock .chip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .dock .chip-button { padding-inline: 0.55rem; } }
+.town-chat .chat-log { max-height: 16rem; overflow: auto; display: grid; gap: 0.5rem; margin: 0.6rem 0; }
+.town-chat .bubble { margin: 0; padding: 0.5rem 0.75rem; border-radius: 0.9rem; background: rgba(255, 255, 255, 0.14); overflow-wrap: anywhere; }
+.town-chat .bubble.you { background: var(--white); color: var(--ink, #0b2f3a); justify-self: end; }
+.town-chat .bubble-row { display: grid; gap: 0.4rem; justify-items: start; }
+.town-chat .bubble-row.you { justify-items: end; }
+.town-chat label { font-weight: 800; display: block; margin-bottom: 0.25rem; }
+.town-chat .chat-row { display: flex; gap: 0.5rem; }
+.town-chat input { flex: 1; min-width: 0; min-height: 2.75rem; font: inherit; font-size: 1rem; padding: 0.4rem 0.7rem; border-radius: 0.7rem; border: 2px solid var(--white); background: var(--white); color: var(--ink, #0b2f3a); }
+.town-chat .button { min-height: 2.75rem; }
+.town-chat .small { font-size: 0.9375rem; opacity: 0.9; margin-bottom: 0; }
+@media (max-width: 699px) { .town-chat .chat-log { max-height: 8rem; } }
+
+/* the chat: only the log scrolls; the heading, Close, the suggestions and the input always stay in view */
+.town-card.town-chat { display: flex; flex-direction: column; overflow: hidden; -webkit-mask-image: none; mask-image: none; height: min(27rem, calc(100vh - 10.5rem)); max-height: none; }
+.town-chat .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex: none; }
+.town-chat .chat-head h2 { margin: 0; }
+.town-chat .chat-head .button { min-height: 2.75rem; }
+.town-chat .chat-log { flex: 1 1 auto; min-height: 0; max-height: none; position: relative; align-content: start; }
+.town-chat .chat-suggest { flex: none; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.4rem; }
+.town-chat .chat-suggest .button { flex: 0 0 auto; white-space: nowrap; min-height: 2.75rem; }
+.town-chat form { flex: none; }
+.town-chat .small { flex: none; margin: 0.4rem 0 0; }
+@media (max-width: 699px) { .town-card.town-chat { height: 60vh; max-height: none; } }
+@media (max-height: 460px) { .town-card.town-chat { height: auto; } .town-chat .chat-log { min-height: 5rem; } }
+@media (max-height: 460px) { .town-chat.asked .chat-suggest { display: none; } }
+
+.town-top .sound-button { min-width: 2.75rem; padding-inline: 0.6rem; display: inline-flex; align-items: center; justify-content: center; }
+.rl-short { display: none; }
+@media (max-width: 400px) { .rl-long { display: none; } .rl-short { display: inline; } .town-top { gap: 0.4rem; } .town-name { font-size: 0.95rem; } }
+
+/* The message form: the body scrolls (with a faded lower edge); on short screens the gaps and the message field are smaller so Send is in view. */
+.town-message-body { --fade-bottom: 0px; max-height: calc(92vh - 2rem - 6px); overflow: auto; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade-bottom)), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade-bottom)), transparent 100%); }
+.town-message .contact-form { gap: 0.6rem 1rem; }
+.town-message .field { gap: 0.2rem; }
+.town-message .field input, .town-message .field textarea { min-height: 2.75rem; padding: 0.4rem 0.7rem; }
+.town-message .field textarea { min-height: 4.25rem; height: 4.25rem; }
+.town-message-head { margin-bottom: 0.5rem; }
+/* the scrolling part of the message form: room for the focus ring at the sides, without moving the fields */
+.town-message-body { padding: 0.25rem 0.4rem; margin: -0.25rem -0.4rem; }
+@media (max-height: 460px) { .town-chat .chat-log { min-height: 3rem; } .town-chat .small { font-size: 0.8125rem; line-height: 1.25; } }
