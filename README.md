@@ -4,6 +4,8 @@ Live at https://hrishikgupta.github.io/Hrishik_Portfolio/
 
 A one-page portfolio: a plain list of my work, with a small 3D town you can ride through if your device can handle it. Built with React, TypeScript and Vite. The page is written into plain HTML at build time, so it reads fine without scripts.
 
+Visits are counted without cookies (Cloudflare Web Analytics), only on the live address.
+
 ## Run it
 
 ```

@@ -85,6 +85,18 @@ try {
   browser = await chromium.launch({ channel: 'msedge', headless: true });
   await mkdir('.checks', { recursive: true });
 
+  // Visits are counted only on the live address: on the local build nothing goes to cloudflareinsights.com
+  await check('no visit counting on the local build: no request to cloudflareinsights.com, no beacon script', async () => {
+    const ctx = await newContext(browser, { viewport: { width: 1280, height: 800 } });
+    try {
+      const page = await ctx.newPage(), seen = []; page.on('request', r => { if (/cloudflareinsights\.com/.test(r.url())) seen.push(r.url()); });
+      await page.goto(BASE); await page.waitForTimeout(7000); // the count would start when the browser is idle, at most about 5 s after load
+      if (seen.length) fail(`${seen.length} request(s) to ${seen[0]}`);
+      if (await page.locator('script[data-cf-beacon]').count()) fail('a beacon script is on the page');
+      return 'nothing sent, no beacon script';
+    } finally { await ctx.close(); }
+  });
+
   // The resume: the link answers, and the file is the approved PDF, unchanged
   await check('Resume link: answers 200, is a PDF, 141044 bytes, opens in a new tab', async () => {
     const ctx = await newContext(browser, { viewport: { width: 1280, height: 800 } });
